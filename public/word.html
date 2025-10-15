@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word of the Day</title>
+</head>
+<body>
+    <h1>Meng's Word of the Day</h1>
+    <div>
+        <div id="word">Loading...</div>
+        <div id="part"></div>
+        <div id="definition"></div>
+    </div>
+
+    <script>
+        // fetch('/wordRequest')
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         document.getElementById('word').textContent = data.word;
+        //         document.getElementById('part').textContent = data.part;
+        //         document.getElementById('definition').textContent = data.definition;
+        //     })
+        //     .catch(error => console.error('Error fetching word data:', error));
+
+        async function getNewWord() {
+            try {
+                const response = await fetch('/wordRequest');
+                const data = await response.json();
+                document.getElementById('word').textContent = data.word;
+                document.getElementById('part').textContent = data.part;
+                document.getElementById('definition').textContent = data.definition;
+            } catch (error) {
+                console.error('Error fetching word data:', error);
+            }
+        }
+        getNewWord();
+    </script>
+    
+</body>
+</html>
